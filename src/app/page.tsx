@@ -7,20 +7,25 @@ import {
   Eye,
   Zap,
   RotateCcw,
+  Plus,
 } from "lucide-react";
 import { SAMPLE_TREES } from "@/data/trees";
 import {
+  BaseReadingNodeData,
   DEPTH_LABELS,
   DEPTH_ORDER,
   DepthTier,
   NodeStatus,
   ReadingNodeData,
+  ReadingTree,
 } from "@/types/tree";
 import { SkillTreeCanvas } from "@/components/SkillTreeCanvas";
 import { NodeDetailDrawer } from "@/components/NodeDetailDrawer";
 import { ProModal } from "@/components/ProModal";
+import { AddNodeModal } from "@/components/AddNodeModal";
 
 const STORAGE_KEY = "paneltree_progress_v1";
+const CUSTOM_TREES_KEY = "paneltree_custom_trees_v1";
 const DEPTH_TIERS: DepthTier[] = ["fast", "core", "completionist"];
 
 function nextStatus(current: NodeStatus): NodeStatus {
@@ -30,6 +35,7 @@ function nextStatus(current: NodeStatus): NodeStatus {
 }
 
 export default function HomePage() {
+  const [trees, setTrees] = useState<ReadingTree[]>(SAMPLE_TREES);
   const [activeTreeSlug, setActiveTreeSlug] = useState<string>(
     SAMPLE_TREES[0].slug
   );
@@ -37,16 +43,24 @@ export default function HomePage() {
   const [spoilerShield, setSpoilerShield] = useState<boolean>(false);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [proModalOpen, setProModalOpen] = useState<boolean>(false);
+  const [addNodeOpen, setAddNodeOpen] = useState<boolean>(false);
   const [progressByTree, setProgressByTree] = useState<
     Record<string, Record<string, NodeStatus>>
   >({});
 
-  // Load saved progress from localStorage
+  // Load saved progress & custom tree edits from localStorage
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        setProgressByTree(JSON.parse(raw));
+      const rawProgress = localStorage.getItem(STORAGE_KEY);
+      if (rawProgress) {
+        setProgressByTree(JSON.parse(rawProgress));
+      }
+      const rawTrees = localStorage.getItem(CUSTOM_TREES_KEY);
+      if (rawTrees) {
+        const parsed = JSON.parse(rawTrees) as ReadingTree[];
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setTrees(parsed);
+        }
       }
     } catch {
       // ignore storage errors
@@ -65,10 +79,18 @@ export default function HomePage() {
     []
   );
 
+  const persistTrees = useCallback((next: ReadingTree[]) => {
+    setTrees(next);
+    try {
+      localStorage.setItem(CUSTOM_TREES_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
   const activeTree = useMemo(
-    () =>
-      SAMPLE_TREES.find((t) => t.slug === activeTreeSlug) ?? SAMPLE_TREES[0],
-    [activeTreeSlug]
+    () => trees.find((t) => t.slug === activeTreeSlug) ?? trees[0],
+    [trees, activeTreeSlug]
   );
 
   const activeProgressMap = useMemo(
@@ -102,6 +124,50 @@ export default function HomePage() {
       });
     },
     [activeProgressMap, activeTree.slug, persistProgress, progressByTree]
+  );
+
+  const handleAddNode = useCallback(
+    (nodeData: BaseReadingNodeData, connectFromId: string | null) => {
+      const parentNode = activeTree.nodes.find((n) => n.id === connectFromId);
+      const maxY = activeTree.nodes.reduce(
+        (acc, n) => Math.max(acc, n.position.y),
+        0
+      );
+      const pos = parentNode
+        ? { x: parentNode.position.x + 290, y: parentNode.position.y + 180 }
+        : { x: 300, y: maxY + 190 };
+
+      const updatedTrees = trees.map((t) => {
+        if (t.slug !== activeTree.slug) return t;
+        return {
+          ...t,
+          nodes: [
+            ...t.nodes,
+            {
+              id: nodeData.id,
+              position: pos,
+              data: nodeData,
+            },
+          ],
+          edges: connectFromId
+            ? [
+                ...t.edges,
+                {
+                  id: `edge-${connectFromId}-${nodeData.id}`,
+                  source: connectFromId,
+                  target: nodeData.id,
+                  edgeType: "branch" as const,
+                  minDepth: nodeData.minDepth,
+                },
+              ]
+            : t.edges,
+        };
+      });
+
+      persistTrees(updatedTrees);
+      setSelectedNodeId(nodeData.id);
+    },
+    [activeTree, trees, persistTrees]
   );
 
   const handleResetTreeProgress = useCallback(() => {
@@ -157,10 +223,10 @@ export default function HomePage() {
 
           {/* Tree Switcher */}
           <nav
-            aria-label="Sample reading trees"
+            aria-label="Reading trees"
             className="flex items-center gap-1 rounded-xl border border-[#2a2e38] bg-[#101216] p-1"
           >
-            {SAMPLE_TREES.map((tree) => {
+            {trees.map((tree) => {
               const isSelected = tree.slug === activeTree.slug;
               return (
                 <button
@@ -185,8 +251,8 @@ export default function HomePage() {
           </nav>
         </div>
 
-        {/* Depth Slider + Spoiler Shield + Pro */}
-        <div className="flex flex-wrap items-center gap-3">
+        {/* Depth Slider + Add Node + Spoiler Shield + Pro */}
+        <div className="flex flex-wrap items-center gap-2.5">
           {/* 3-Step Depth Slider */}
           <div
             role="group"
@@ -212,6 +278,17 @@ export default function HomePage() {
               );
             })}
           </div>
+
+          {/* Add Custom Node */}
+          <button
+            type="button"
+            onClick={() => setAddNodeOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#2a2e38] bg-[#101216] px-3 py-1.5 font-mono text-xs font-medium text-[#f3f1ec] transition-colors hover:border-[#4b5162]"
+            title="Add a custom arc or issue to this tree"
+          >
+            <Plus className="h-3.5 w-3.5 text-[#10b981]" />
+            <span>Add Node</span>
+          </button>
 
           {/* Spoiler Shield */}
           <button
@@ -329,6 +406,12 @@ export default function HomePage() {
       </main>
 
       <ProModal open={proModalOpen} onClose={() => setProModalOpen(false)} />
+      <AddNodeModal
+        open={addNodeOpen}
+        existingNodes={activeTree.nodes}
+        onClose={() => setAddNodeOpen(false)}
+        onAddNode={handleAddNode}
+      />
     </div>
   );
 }
