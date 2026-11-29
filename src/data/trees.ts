@@ -218,7 +218,7 @@ export const SAMPLE_TREES: ReadingTree[] = [
           universeTag: "616 × 1610",
           minDepth: "core",
           summary:
-            "The multiverse is collapsing as Earth-616 and Earth-1610 hurtling toward a final Incursion. Reed Richards, Tony Stark, and Doctor Doom race to stop it.",
+            "The multiverse is collapsing as Earth-616 and Earth-1610 hurtle toward a final Incursion. Reed Richards, Tony Stark, and Doctor Doom race to stop it.",
           whyItMatters:
             "Gives essential context for why Battleworld exists in Secret Wars (2015).",
           digitalLinks: [
@@ -419,6 +419,271 @@ export const SAMPLE_TREES: ReadingTree[] = [
         label: "New Ultimate Reboot",
         edgeType: "branch",
         minDepth: "fast",
+      },
+    ],
+  },
+  {
+    slug: "dc-batman-multiverse",
+    title: "Batman & DC Multiverse: Year One to Absolute",
+    subtitle: "Gotham street-level classics colliding with Dark Multiverse crises",
+    primaryMedium: "DC",
+    nodes: [
+      {
+        id: "dc-year-one",
+        position: { x: 260, y: 0 },
+        data: {
+          id: "dc-year-one",
+          title: "Batman: Year One",
+          issueRange: "Batman #404–407",
+          medium: "DC",
+          universeTag: "Prime Earth",
+          minDepth: "fast",
+          summary:
+            "Frank Miller and David Mazzucchelli's definitive origin of Bruce Wayne's first year in Gotham alongside Lt. James Gordon.",
+          whyItMatters:
+            "The gold-standard starting point for modern Batman—directly inspiring Batman Begins and The Batman.",
+          digitalLinks: [
+            {
+              platform: "DC Universe Infinite",
+              url: "https://www.dcuniverseinfinite.com",
+            },
+          ],
+          physicalEdition: {
+            title: "Batman: Year One (Deluxe Edition)",
+            format: "TPB / Hardcover",
+            priceEstimate: "$14.99",
+            affiliateUrl: "https://www.amazon.com/s?k=Batman+Year+One",
+          },
+        },
+      },
+      {
+        id: "dc-long-halloween",
+        position: { x: 260, y: 190 },
+        data: {
+          id: "dc-long-halloween",
+          title: "Batman: The Long Halloween",
+          issueRange: "Batman: The Long Halloween #1–13",
+          medium: "DC",
+          universeTag: "Prime Earth",
+          minDepth: "core",
+          summary:
+            "A year-long murder mystery where the Holiday killer strikes Gotham's crime families every month, leading to Harvey Dent's tragic transformation.",
+          whyItMatters:
+            "Bridges grounded detective noir with the rise of Gotham's supervillains.",
+          digitalLinks: [
+            {
+              platform: "DC Universe Infinite",
+              url: "https://www.dcuniverseinfinite.com",
+            },
+          ],
+          physicalEdition: {
+            title: "Batman: The Long Halloween Deluxe",
+            format: "Hardcover",
+            priceEstimate: "$29.99",
+            affiliateUrl: "https://www.amazon.com/s?k=Batman+Long+Halloween",
+          },
+        },
+      },
+      {
+        id: "dc-flashpoint",
+        position: { x: 620, y: 190 },
+        data: {
+          id: "dc-flashpoint",
+          title: "Flashpoint (Timeline Fracture)",
+          issueRange: "Flashpoint #1–5",
+          medium: "DC",
+          universeTag: "Flashpoint",
+          minDepth: "fast",
+          summary:
+            "Barry Allen wakes up in a fractured timeline where Thomas Wayne is a ruthless gun-toting Batman and Atlanteans wage war on Amazons.",
+          whyItMatters:
+            "Reboots the DC Universe into the New 52 and introduces Thomas Wayne's Batman.",
+          digitalLinks: [
+            {
+              platform: "DC Universe Infinite",
+              url: "https://www.dcuniverseinfinite.com",
+            },
+          ],
+          physicalEdition: {
+            title: "Flashpoint (Trade Paperback)",
+            format: "TPB",
+            priceEstimate: "$19.99",
+            affiliateUrl: "https://www.amazon.com/s?k=Flashpoint+Geoff+Johns",
+          },
+        },
+      },
+      {
+        id: "dc-court-of-owls",
+        position: { x: 260, y: 380 },
+        data: {
+          id: "dc-court-of-owls",
+          title: "Batman: The Court of Owls",
+          issueRange: "Batman (2011) #1–11",
+          medium: "DC",
+          universeTag: "New 52",
+          minDepth: "fast",
+          summary:
+            "Scott Snyder and Greg Capullo pit Batman against a secret society of Gotham elites and undead Talons who have ruled the city for centuries.",
+          whyItMatters:
+            "The best modern Batman run and sets up the Dark Multiverse mythology.",
+          digitalLinks: [
+            {
+              platform: "DC Universe Infinite",
+              url: "https://www.dcuniverseinfinite.com",
+            },
+          ],
+          physicalEdition: {
+            title: "Batman by Scott Snyder & Greg Capullo Omnibus Vol. 1",
+            format: "Omnibus",
+            priceEstimate: "$75.00",
+            affiliateUrl: "https://www.amazon.com/s?k=Batman+Snyder+Omnibus+1",
+          },
+        },
+      },
+      {
+        id: "dc-dark-nights-metal",
+        position: { x: 440, y: 570 },
+        data: {
+          id: "dc-dark-nights-metal",
+          title: "Dark Nights: Metal",
+          issueRange: "Dark Days • Dark Nights: Metal #1–6",
+          medium: "DC",
+          universeTag: "Dark Multiverse",
+          minDepth: "core",
+          summary:
+            "Batman uncovers a nightmare Dark Multiverse beneath reality, unleashing seven evil Batmen led by The Batman Who Laughs.",
+          whyItMatters:
+            "Turns Batman lore cosmic and shatters the Source Wall around the DC Multiverse.",
+          digitalLinks: [
+            {
+              platform: "DC Universe Infinite",
+              url: "https://www.dcuniverseinfinite.com",
+            },
+          ],
+          physicalEdition: {
+            title: "Dark Nights: Metal Omnibus",
+            format: "Omnibus",
+            priceEstimate: "$89.00",
+            affiliateUrl: "https://www.amazon.com/s?k=Dark+Nights+Metal+Omnibus",
+          },
+        },
+      },
+      {
+        id: "dc-death-metal",
+        position: { x: 440, y: 760 },
+        data: {
+          id: "dc-death-metal",
+          title: "Dark Nights: Death Metal",
+          issueRange: "Dark Nights: Death Metal #1–7",
+          medium: "DC",
+          universeTag: "Omniverse",
+          minDepth: "completionist",
+          summary:
+            "Wonder Woman leads the surviving heroes on a heavy-metal Earth to restore the DC Omniverse.",
+          whyItMatters:
+            "Unlocks the 'Elseworlds / Infinite Frontier' era where all DC continuity coexists.",
+          digitalLinks: [
+            {
+              platform: "DC Universe Infinite",
+              url: "https://www.dcuniverseinfinite.com",
+            },
+          ],
+          physicalEdition: {
+            title: "Dark Nights: Death Metal Omnibus",
+            format: "Omnibus",
+            priceEstimate: "$79.00",
+            affiliateUrl: "https://www.amazon.com/s?k=Dark+Nights+Death+Metal",
+          },
+        },
+      },
+      {
+        id: "dc-absolute-batman",
+        position: { x: 260, y: 950 },
+        data: {
+          id: "dc-absolute-batman",
+          title: "Absolute Batman (2024)",
+          issueRange: "DC All In Special #1 • Absolute Batman #1+",
+          medium: "DC",
+          universeTag: "Absolute Universe",
+          minDepth: "fast",
+          summary:
+            "In a darker universe forged by Darkseid's energy, Bruce Wayne is a working-class civil engineer—no mansion, no butler, no billions—fighting a brutal Gotham.",
+          whyItMatters:
+            "DC's massive new alternate-universe hit alongside Absolute Wonder Woman & Superman.",
+          digitalLinks: [
+            {
+              platform: "DC Universe Infinite",
+              url: "https://www.dcuniverseinfinite.com",
+            },
+          ],
+          physicalEdition: {
+            title: "Absolute Batman Vol. 1",
+            format: "TPB",
+            priceEstimate: "$17.99",
+            affiliateUrl: "https://www.amazon.com/s?k=Absolute+Batman+Vol+1",
+          },
+        },
+      },
+    ],
+    edges: [
+      {
+        id: "e-dc-y1-lh",
+        source: "dc-year-one",
+        target: "dc-long-halloween",
+        edgeType: "main",
+        minDepth: "core",
+      },
+      {
+        id: "e-dc-y1-coo",
+        source: "dc-year-one",
+        target: "dc-court-of-owls",
+        edgeType: "main",
+        minDepth: "fast",
+      },
+      {
+        id: "e-dc-lh-coo",
+        source: "dc-long-halloween",
+        target: "dc-court-of-owls",
+        edgeType: "main",
+        minDepth: "core",
+      },
+      {
+        id: "e-dc-fp-coo",
+        source: "dc-flashpoint",
+        target: "dc-court-of-owls",
+        label: "New 52 Reboot",
+        edgeType: "branch",
+        minDepth: "fast",
+      },
+      {
+        id: "e-dc-coo-metal",
+        source: "dc-court-of-owls",
+        target: "dc-dark-nights-metal",
+        label: "Nth Metal Mystery",
+        edgeType: "main",
+        minDepth: "core",
+      },
+      {
+        id: "e-dc-metal-dm",
+        source: "dc-dark-nights-metal",
+        target: "dc-death-metal",
+        edgeType: "main",
+        minDepth: "completionist",
+      },
+      {
+        id: "e-dc-coo-abs",
+        source: "dc-court-of-owls",
+        target: "dc-absolute-batman",
+        label: "Elseworld Jump",
+        edgeType: "branch",
+        minDepth: "fast",
+      },
+      {
+        id: "e-dc-dm-abs",
+        source: "dc-death-metal",
+        target: "dc-absolute-batman",
+        edgeType: "branch",
+        minDepth: "completionist",
       },
     ],
   },
@@ -793,6 +1058,229 @@ export const SAMPLE_TREES: ReadingTree[] = [
         source: "jjk-culling-game",
         target: "jjk-shinjuku",
         edgeType: "main",
+        minDepth: "fast",
+      },
+    ],
+  },
+  {
+    slug: "chainsaw-man-fujimoto",
+    title: "Chainsaw Man & Fujimoto-Verse",
+    subtitle: "Public Safety to Academy Saga—plus Tatsuki Fujimoto's one-shots",
+    primaryMedium: "Manga",
+    nodes: [
+      {
+        id: "csm-s1",
+        position: { x: 300, y: 0 },
+        data: {
+          id: "csm-s1",
+          title: "Part 1: Public Safety Intro (Anime S1)",
+          issueRange: "Ch. 1–38 (Vol. 1–5) • Anime Ep. 1–12",
+          medium: "Anime Jump",
+          universeTag: "Part 1",
+          minDepth: "fast",
+          summary:
+            "Denji merges with Pochita to become Chainsaw Man and joins Makima's Special Division 4, culminating in the Katana Man ambush.",
+          whyItMatters:
+            "Anime Season 1 ends at Chapter 38—jump straight to Ch. 39 (Bomb Girl Arc)!",
+          digitalLinks: [
+            {
+              platform: "MANGA Plus",
+              url: "https://mangaplus.shueisha.co.jp/titles/100037",
+            },
+          ],
+          physicalEdition: {
+            title: "Chainsaw Man Box Set (Vol. 1–11)",
+            format: "Manga Box Set",
+            priceEstimate: "$69.99",
+            affiliateUrl: "https://www.amazon.com/s?k=Chainsaw+Man+Box+Set",
+          },
+        },
+      },
+      {
+        id: "csm-reze",
+        position: { x: 300, y: 190 },
+        data: {
+          id: "csm-reze",
+          title: "Bomb Girl Arc (Post-S1 Jump)",
+          issueRange: "Ch. 39–52 (Vol. 5–6) • Reze Movie",
+          medium: "Manga",
+          universeTag: "Anime → Manga",
+          minDepth: "fast",
+          summary:
+            "Denji meets Reze, a mysterious café worker who turns out to be the Bomb Devil hybrid.",
+          whyItMatters:
+            "Exact continuation after Anime Season 1 and one of the most beloved arcs in Part 1.",
+          digitalLinks: [
+            {
+              platform: "MANGA Plus",
+              url: "https://mangaplus.shueisha.co.jp/titles/100037",
+            },
+          ],
+          physicalEdition: {
+            title: "Chainsaw Man Vol. 5 & 6",
+            format: "Manga Volumes",
+            priceEstimate: "$19.98",
+            affiliateUrl: "https://www.amazon.com/s?k=Chainsaw+Man+Vol+5",
+          },
+        },
+      },
+      {
+        id: "csm-assassins",
+        position: { x: 300, y: 380 },
+        data: {
+          id: "csm-assassins",
+          title: "International Assassins & Gun Devil",
+          issueRange: "Ch. 53–79 (Vol. 7–9)",
+          medium: "Manga",
+          universeTag: "Part 1",
+          minDepth: "core",
+          summary:
+            "Assassins from around the world descend on Tokyo for Denji's heart, leading to Darkness Devil in Hell and the Gun Devil's arrival.",
+          whyItMatters:
+            "Contains the iconic Darkness Devil sequence and permanently alters Denji, Aki, and Power.",
+          digitalLinks: [
+            {
+              platform: "Viz Shonen Jump",
+              url: "https://www.viz.com/shonenjump/chapters/chainsaw-man",
+            },
+          ],
+          physicalEdition: {
+            title: "Chainsaw Man Vol. 7–9",
+            format: "Manga Volumes",
+            priceEstimate: "$29.97",
+            affiliateUrl: "https://www.amazon.com/s?k=Chainsaw+Man+Vol+7",
+          },
+        },
+      },
+      {
+        id: "csm-control",
+        position: { x: 300, y: 570 },
+        data: {
+          id: "csm-control",
+          title: "Control Devil Arc (Part 1 Finale)",
+          issueRange: "Ch. 80–97 (Vol. 10–11)",
+          medium: "Manga",
+          universeTag: "Part 1 Finale",
+          minDepth: "fast",
+          summary:
+            "Makima's true identity and centuries-long plan are unveiled in a shattering climax.",
+          whyItMatters:
+            "Completes Part 1 and sets the stage for Nayuta and Part 2.",
+          digitalLinks: [
+            {
+              platform: "MANGA Plus",
+              url: "https://mangaplus.shueisha.co.jp/titles/100037",
+            },
+          ],
+          physicalEdition: {
+            title: "Chainsaw Man Vol. 10–11",
+            format: "Manga Volumes",
+            priceEstimate: "$19.98",
+            affiliateUrl: "https://www.amazon.com/s?k=Chainsaw+Man+Vol+11",
+          },
+        },
+      },
+      {
+        id: "csm-look-back",
+        position: { x: -40, y: 570 },
+        data: {
+          id: "csm-look-back",
+          title: "Look Back & Goodbye, Eri",
+          issueRange: "Standalone One-Shots",
+          medium: "Manga",
+          universeTag: "Fujimoto-Verse",
+          minDepth: "completionist",
+          summary:
+            "Tatsuki Fujimoto's critically acclaimed standalone manga about art, grief, and filmmaking between Part 1 and Part 2.",
+          whyItMatters:
+            "Essential companion reads if you love Fujimoto's cinematic pacing.",
+          digitalLinks: [
+            {
+              platform: "MANGA Plus",
+              url: "https://mangaplus.shueisha.co.jp",
+            },
+          ],
+          physicalEdition: {
+            title: "Look Back (Paperback)",
+            format: "One-Shot",
+            priceEstimate: "$12.99",
+            affiliateUrl: "https://www.amazon.com/s?k=Look+Back+Fujimoto",
+          },
+        },
+      },
+      {
+        id: "csm-part2",
+        position: { x: 300, y: 760 },
+        data: {
+          id: "csm-part2",
+          title: "Part 2: Academy Saga (Asa Mitaka)",
+          issueRange: "Ch. 98+ (Vol. 12+)",
+          medium: "Manga",
+          universeTag: "Part 2",
+          minDepth: "fast",
+          summary:
+            "High schooler Asa Mitaka becomes host to the War Devil Yoru, crossing paths with a battle-weary Denji.",
+          whyItMatters:
+            "Ongoing Part 2—shifts perspective to a dual protagonist dynamic.",
+          digitalLinks: [
+            {
+              platform: "MANGA Plus",
+              url: "https://mangaplus.shueisha.co.jp/titles/100037",
+            },
+          ],
+          physicalEdition: {
+            title: "Chainsaw Man Vol. 12",
+            format: "Manga Volume",
+            priceEstimate: "$11.99",
+            affiliateUrl: "https://www.amazon.com/s?k=Chainsaw+Man+Vol+12",
+          },
+        },
+      },
+    ],
+    edges: [
+      {
+        id: "e-csm-s1-reze",
+        source: "csm-s1",
+        target: "csm-reze",
+        label: "Anime S1 Ends Here",
+        edgeType: "main",
+        minDepth: "fast",
+      },
+      {
+        id: "e-csm-reze-assassins",
+        source: "csm-reze",
+        target: "csm-assassins",
+        edgeType: "main",
+        minDepth: "core",
+      },
+      {
+        id: "e-csm-reze-control",
+        source: "csm-reze",
+        target: "csm-control",
+        edgeType: "main",
+        minDepth: "fast",
+      },
+      {
+        id: "e-csm-assassins-control",
+        source: "csm-assassins",
+        target: "csm-control",
+        edgeType: "main",
+        minDepth: "core",
+      },
+      {
+        id: "e-csm-control-lb",
+        source: "csm-control",
+        target: "csm-look-back",
+        label: "Author Interlude",
+        edgeType: "optional",
+        minDepth: "completionist",
+      },
+      {
+        id: "e-csm-control-p2",
+        source: "csm-control",
+        target: "csm-part2",
+        label: "Part 2 Begins",
+        edgeType: "branch",
         minDepth: "fast",
       },
     ],

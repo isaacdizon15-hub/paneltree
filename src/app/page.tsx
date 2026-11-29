@@ -208,10 +208,10 @@ export default function HomePage() {
   }, [selectedNodeId, activeTree.nodes, activeProgressMap]);
 
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden bg-[#0d0e11]">
+    <div className="flex h-screen w-full flex-col overflow-hidden bg-[#07090f]">
       {/* Top Navigation */}
-      <header className="z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#22252e] bg-[#15171c] px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-4">
+      <header className="z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#232b3e] bg-[#0f131d]/90 px-4 py-3 backdrop-blur-md sm:px-6">
+        <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e11d48] text-white">
               <GitBranch className="h-4 w-4" />
@@ -221,13 +221,23 @@ export default function HomePage() {
             </h1>
           </div>
 
-          {/* Tree Switcher */}
+          {/* Multiverse Tree Switcher */}
           <nav
             aria-label="Reading trees"
-            className="flex items-center gap-1 rounded-xl border border-[#2a2e38] bg-[#101216] p-1"
+            className="flex flex-wrap items-center gap-1 rounded-xl border border-[#232b3e] bg-[#090c14] p-1"
           >
             {trees.map((tree) => {
               const isSelected = tree.slug === activeTree.slug;
+              const shortLabel =
+                tree.slug === "spider-man-secret-wars"
+                  ? "Spider-Man"
+                  : tree.slug === "dc-batman-multiverse"
+                  ? "Batman / DC"
+                  : tree.slug === "jujutsu-kaisen"
+                  ? "Jujutsu Kaisen"
+                  : tree.slug === "chainsaw-man-fujimoto"
+                  ? "Chainsaw Man"
+                  : tree.title;
               return (
                 <button
                   key={tree.slug}
@@ -238,13 +248,11 @@ export default function HomePage() {
                   }}
                   className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
                     isSelected
-                      ? "bg-[#232732] text-[#f3f1ec]"
+                      ? "bg-[#1e293b] text-[#f3f1ec]"
                       : "text-[#8b91a0] hover:text-[#f3f1ec]"
                   }`}
                 >
-                  {tree.primaryMedium === "Marvel"
-                    ? "Spider-Man"
-                    : "Jujutsu Kaisen"}
+                  {shortLabel}
                 </button>
               );
             })}

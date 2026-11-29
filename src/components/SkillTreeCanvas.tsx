@@ -93,10 +93,10 @@ function InnerCanvas({
       .map((e) => {
         const stroke =
           e.edgeType === "branch"
-            ? "#e11d48"
+            ? "#06b6d4"
             : e.edgeType === "optional"
-            ? "#4b5563"
-            : "#6b7280";
+            ? "#475569"
+            : "#94a3b8";
 
         return {
           id: e.id,
@@ -141,9 +141,9 @@ function InnerCanvas({
     >
       <Background
         variant={BackgroundVariant.Dots}
-        gap={22}
-        size={1.25}
-        color="#232630"
+        gap={34}
+        size={1}
+        color="rgba(148, 163, 184, 0.16)"
       />
       <Controls showInteractive={false} />
       <MiniMap
@@ -152,10 +152,10 @@ function InnerCanvas({
         nodeColor={(node) => {
           const data = node.data as ReadingNodeData | undefined;
           if (data?.status === "completed") return "#10b981";
-          if (data?.status === "in_progress") return "#d97706";
-          return "#2a2e38";
+          if (data?.status === "in_progress") return "#f59e0b";
+          return "#232b3e";
         }}
-        maskColor="rgba(13, 14, 17, 0.72)"
+        maskColor="rgba(7, 9, 15, 0.78)"
       />
     </ReactFlow>
   );
@@ -163,7 +163,7 @@ function InnerCanvas({
 
 export function SkillTreeCanvas(props: SkillTreeCanvasProps) {
   return (
-    <div className="h-full w-full">
+    <div className="space-starfield h-full w-full">
       <ReactFlowProvider>
         <InnerCanvas {...props} />
       </ReactFlowProvider>

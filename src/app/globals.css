@@ -2,13 +2,14 @@
 @import "@xyflow/react/dist/style.css";
 
 :root {
-  --background: #0d0e11;
+  --background: #07090f;
   --foreground: #f3f1ec;
-  --surface: #15171c;
-  --surface-elevated: #1c1f27;
-  --border-subtle: #2a2e38;
+  --surface: #0f131d;
+  --surface-elevated: #161c2b;
+  --border-subtle: #232b3e;
   --accent-crimson: #e11d48;
-  --accent-amber: #d97706;
+  --accent-cyan: #06b6d4;
+  --accent-amber: #f59e0b;
   --accent-emerald: #10b981;
 }
 
@@ -31,40 +32,55 @@ h1, h2, h3, .font-display {
   letter-spacing: -0.02em;
 }
 
-/* React Flow dark ink overrides */
+/* Deep-space multiverse starfield canvas */
+.space-starfield {
+  background-color: #07090f;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 15% 15%, rgba(14, 116, 144, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 85% 85%, rgba(190, 18, 60, 0.11), transparent 70%),
+    radial-gradient(1.5px 1.5px at 24px 36px, rgba(248, 250, 252, 0.45), transparent),
+    radial-gradient(1px 1px at 90px 140px, rgba(186, 230, 253, 0.4), transparent),
+    radial-gradient(1.2px 1.2px at 175px 65px, rgba(253, 230, 138, 0.35), transparent),
+    radial-gradient(1px 1px at 240px 210px, rgba(248, 250, 252, 0.3), transparent);
+  background-size: 100% 100%, 100% 100%, 260px 260px, 310px 310px, 290px 290px, 340px 340px;
+}
+
+/* React Flow cosmic star-chart overrides */
 .react-flow__controls {
-  background: #15171c !important;
-  border: 1px solid #2a2e38 !important;
+  background: rgba(15, 19, 29, 0.9) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid #232b3e !important;
   border-radius: 10px !important;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
 }
 
 .react-flow__controls-button {
-  background: #15171c !important;
-  border-bottom: 1px solid #2a2e38 !important;
-  color: #a1a6b3 !important;
-  fill: #a1a6b3 !important;
+  background: transparent !important;
+  border-bottom: 1px solid #232b3e !important;
+  color: #94a3b8 !important;
+  fill: #94a3b8 !important;
 }
 
 .react-flow__controls-button:hover {
-  background: #1c1f27 !important;
+  background: #161c2b !important;
   color: #f3f1ec !important;
   fill: #f3f1ec !important;
 }
 
 .react-flow__minimap {
-  background: #15171c !important;
-  border: 1px solid #2a2e38 !important;
+  background: rgba(15, 19, 29, 0.9) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid #232b3e !important;
   border-radius: 10px !important;
 }
 
 .react-flow__edge-textbg {
-  fill: #15171c !important;
+  fill: #0f131d !important;
 }
 
 .react-flow__edge-text {
-  fill: #a1a6b3 !important;
+  fill: #cbd5e1 !important;
   font-family: var(--font-mono), monospace !important;
   font-size: 10px !important;
 }
