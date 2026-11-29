@@ -23,6 +23,7 @@ import { SkillTreeCanvas } from "@/components/SkillTreeCanvas";
 import { NodeDetailDrawer } from "@/components/NodeDetailDrawer";
 import { ProModal } from "@/components/ProModal";
 import { AddNodeModal } from "@/components/AddNodeModal";
+import { UniversePlanet } from "@/components/UniversePlanet";
 
 const STORAGE_KEY = "paneltree_progress_v1";
 const CUSTOM_TREES_KEY = "paneltree_custom_trees_v1";
@@ -221,10 +222,10 @@ export default function HomePage() {
             </h1>
           </div>
 
-          {/* Multiverse Tree Switcher */}
+          {/* Multiverse Planet Earth Switcher */}
           <nav
-            aria-label="Reading trees"
-            className="flex flex-wrap items-center gap-1 rounded-xl border border-[#232b3e] bg-[#090c14] p-1"
+            aria-label="Multiverse Earths"
+            className="flex flex-wrap items-center gap-2"
           >
             {trees.map((tree) => {
               const isSelected = tree.slug === activeTree.slug;
@@ -239,21 +240,16 @@ export default function HomePage() {
                   ? "Chainsaw Man"
                   : tree.title;
               return (
-                <button
+                <UniversePlanet
                   key={tree.slug}
-                  type="button"
+                  slug={tree.slug}
+                  label={shortLabel}
+                  selected={isSelected}
                   onClick={() => {
                     setActiveTreeSlug(tree.slug);
                     setSelectedNodeId(null);
                   }}
-                  className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
-                    isSelected
-                      ? "bg-[#1e293b] text-[#f3f1ec]"
-                      : "text-[#8b91a0] hover:text-[#f3f1ec]"
-                  }`}
-                >
-                  {shortLabel}
-                </button>
+                />
               );
             })}
           </nav>
